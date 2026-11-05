@@ -3,28 +3,48 @@ import styled from 'styled-components';
 export const CheckoutItemContainer = styled.div`
   width: 100%;
   display: flex;
-  min-height: 110px;
+  min-height: 90px;
   border-bottom: 1px solid #f1f5f9;
-  padding: 20px 0;
-  font-size: 16px;
+  padding: 16px 0;
+  font-size: 15px;
   align-items: center;
   transition: background-color 0.2s ease;
 
   &:hover {
     background-color: #fafafa;
   }
+
+  @media (max-width: 640px) {
+    display: grid;
+    grid-template-columns: 70px 1fr auto;
+    grid-template-rows: auto auto;
+    column-gap: 12px;
+    row-gap: 6px;
+    padding: 14px 0;
+  }
 `;
 
 export const ImageContainer = styled.div`
   width: 23%;
-  padding-right: 20px;
+  padding-right: 16px;
 
   img {
-    width: 80px;
-    height: 95px;
+    width: 75px;
+    height: 90px;
     object-fit: cover;
     border-radius: 10px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  @media (max-width: 640px) {
+    width: 70px;
+    padding-right: 0;
+    grid-row: span 2;
+
+    img {
+      width: 70px;
+      height: 84px;
+    }
   }
 `;
 
@@ -32,11 +52,20 @@ export const BaseSpan = styled.span`
   width: 23%;
   font-weight: 500;
   color: #1e293b;
+
+  @media (max-width: 640px) {
+    width: auto;
+  }
 `;
 
 export const Quantity = styled(BaseSpan)`
   display: flex;
   align-items: center;
+
+  @media (max-width: 640px) {
+    grid-column: 2;
+    grid-row: 2;
+  }
 `;
 
 export const Arrow = styled.div`
@@ -65,9 +94,9 @@ export const Arrow = styled.div`
 `;
 
 export const Value = styled.span`
-  margin: 0 14px;
+  margin: 0 12px;
   font-weight: 600;
-  font-size: 15px;
+  font-size: 14px;
 `;
 
 export const RemoveButton = styled.div`
@@ -75,12 +104,19 @@ export const RemoveButton = styled.div`
   display: flex;
   justify-content: flex-end;
   cursor: pointer;
-  font-size: 20px;
+  font-size: 18px;
   color: #94a3b8;
   transition: all 0.2s ease;
 
   &:hover {
     color: #ef4444;
     transform: scale(1.2);
+  }
+
+  @media (max-width: 640px) {
+    width: auto;
+    grid-column: 3;
+    grid-row: 1;
+    font-size: 20px;
   }
 `;

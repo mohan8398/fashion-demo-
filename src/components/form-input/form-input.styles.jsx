@@ -1,55 +1,55 @@
 import styled, { css } from 'styled-components';
 
-const subColor = '#94a3b8';
-const mainColor = '#0f172a';
-
-const shrinkLabelStyles = css`
-  top: -12px;
-  font-size: 12px;
-  font-weight: 600;
-  color: ${mainColor};
+export const Group = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+  width: 100%;
+  text-align: left;
 `;
 
 export const FormInputLabel = styled.label`
-  color: ${subColor};
-  font-size: 15px;
-  font-weight: 400;
-  position: absolute;
-  pointer-events: none;
-  left: 0;
-  top: 14px;
-  transition: 200ms cubic-bezier(0.16, 1, 0.3, 1) all;
-  ${({ shrink }) => shrink && shrinkLabelStyles};
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: capitalize;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 `;
 
 export const Input = styled.input`
-  background: transparent;
+  background: #f8fafc;
   color: #0f172a;
-  font-size: 16px;
-  padding: 12px 0 8px 0;
-  display: block;
-  width: 100%;
-  border: none;
-  border-radius: 0;
-  border-bottom: 1.5px solid #e2e8f0;
+  font-size: 15px;
   font-family: inherit;
-  transition: border-color 0.25s ease;
+  padding: 12px 16px;
+  width: 100%;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+
+  &::placeholder {
+    color: #94a3b8;
+    font-size: 14px;
+  }
+
+  &:hover {
+    border-color: #cbd5e1;
+    background: #ffffff;
+  }
 
   &:focus {
     outline: none;
-    border-bottom: 2px solid #0f172a;
+    border-color: #0f172a;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.08);
   }
 
-  &:focus ~ ${FormInputLabel} {
-    ${shrinkLabelStyles};
-  }
-`;
-
-export const Group = styled.div`
-  position: relative;
-  margin: 36px 0;
-
-  input[type='password'] {
+  &[type='password'] {
     letter-spacing: 0.2em;
   }
 `;

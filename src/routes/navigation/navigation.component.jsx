@@ -1,5 +1,5 @@
-import { Fragment, useContext } from 'react';
-import { Outlet } from 'react-router-dom';
+import { Fragment, useContext, useEffect } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
 
 import CartIcon from '../../components/cart-icon/cart-icon.component';
 import CartDropdown from '../../components/cart-dropdown/cart-dropdown.component';
@@ -20,7 +20,17 @@ import {
 
 const Navigation = () => {
   const { currentUser, signOutUser } = useContext(UserContext);
-  const { isCartOpen } = useContext(CartContext);
+  const { isCartOpen, setIsCartOpen } = useContext(CartContext);
+  const location = useLocation();
+
+  // Close cart dropdown whenever location changes (especially on checkout / payment pages)
+  useEffect(() => {
+    setIsCartOpen(false);
+  }, [location.pathname, setIsCartOpen]);
+
+  // Check if current route is checkout or payment
+  const isCheckoutOrPayment =
+    location.pathname === '/checkout' || location.pathname === '/payment';
 
   return (
     <Fragment>
@@ -41,9 +51,12 @@ const Navigation = () => {
           ) : (
             <NavLink to='/auth'>ACCOUNT</NavLink>
           )}
-          <CartIcon />
+
+          {/* Do not show cart dropdown toggle when on checkout or payment */}
+          {!isCheckoutOrPayment && <CartIcon />}
         </NavLinks>
-        {isCartOpen && <CartDropdown />}
+
+        {!isCheckoutOrPayment && isCartOpen && <CartDropdown />}
       </NavigationContainer>
       <ContentContainer>
         <Outlet />

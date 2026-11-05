@@ -37,6 +37,7 @@ const clearCartItem = (cartItems, cartItemToClear) =>
 
 const CART_ACTION_TYPES = {
   SET_CART_ITEMS: 'SET_CART_ITEMS',
+  CLEAR_CART: 'CLEAR_CART',
 };
 
 const INITIAL_STATE = {
@@ -54,6 +55,13 @@ const cartReducer = (state, action) => {
         ...state,
         ...payload,
       };
+    case CART_ACTION_TYPES.CLEAR_CART:
+      return {
+        ...state,
+        cartItems: [],
+        cartCount: 0,
+        cartTotal: 0,
+      };
     default:
       throw new Error(`Unhandled type ${type} in cartReducer`);
   }
@@ -66,6 +74,7 @@ export const CartContext = createContext({
   addItemToCart: () => {},
   removeItemToCart: () => {},
   clearItemFromCart: () => {},
+  clearCart: () => {},
   cartCount: 0,
   cartTotal: 0,
 });
@@ -114,12 +123,17 @@ export const CartProvider = ({ children }) => {
     updateCartItemsReducer(newCartItems);
   };
 
+  const clearCart = () => {
+    dispatch({ type: CART_ACTION_TYPES.CLEAR_CART });
+  };
+
   const value = {
     isCartOpen,
     setIsCartOpen,
     addItemToCart,
     removeItemToCart,
     clearItemFromCart,
+    clearCart,
     cartItems,
     cartCount,
     cartTotal,
