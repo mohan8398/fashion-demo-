@@ -1,17 +1,25 @@
+import { Link } from 'react-router-dom';
 import ProductCard from '../product-card/product-card.component';
 
 import {
   CategoryPreviewContainer,
+  TitleContainer,
   Title,
+  ViewAllLink,
   Preview,
 } from './category-preview.styles';
 
 const CategoryPreview = ({ title, products }) => {
   return (
     <CategoryPreviewContainer>
-      <h2>
-        <Title to={title}>{title.toUpperCase()}</Title>
-      </h2>
+      <TitleContainer>
+        <Link to={title}>
+          <Title>{title}</Title>
+        </Link>
+        <Link to={title}>
+          <ViewAllLink>View Collection &rarr;</ViewAllLink>
+        </Link>
+      </TitleContainer>
       <Preview>
         {products
           .filter((_, idx) => idx < 4)

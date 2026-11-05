@@ -1,6 +1,13 @@
 import DirectoryItem from '../directory-item/directory-item.component';
 
-import { DirectoryContainer } from './directory.styles';
+import {
+  DirectoryContainer,
+  HeroBanner,
+  HeroContent,
+  HeroButton,
+  SectionHeader,
+  DirectoryGrid,
+} from './directory.styles';
 
 const categories = [
   {
@@ -38,9 +45,32 @@ const categories = [
 const Directory = () => {
   return (
     <DirectoryContainer>
-      {categories.map((category) => (
-        <DirectoryItem key={category.id} category={category} />
-      ))}
+      <HeroBanner>
+        <HeroContent>
+          <span className='badge'>Season Collection 2026</span>
+          <h1>Elegance Reimagined for the Modern Wardrobe</h1>
+          <p>
+            Explore handcrafted essentials, architectural silhouettes, and curated
+            statement pieces engineered for effortless style.
+          </p>
+          <HeroButton href='/shop'>
+            Explore The Collection &rarr;
+          </HeroButton>
+        </HeroContent>
+      </HeroBanner>
+
+      <SectionHeader>
+        <div>
+          <h2>Curated Categories</h2>
+          <p>Handpicked styles designed for timeless expression</p>
+        </div>
+      </SectionHeader>
+
+      <DirectoryGrid>
+        {categories.map((category) => (
+          <DirectoryItem key={category.id} category={category} />
+        ))}
+      </DirectoryGrid>
     </DirectoryContainer>
   );
 };

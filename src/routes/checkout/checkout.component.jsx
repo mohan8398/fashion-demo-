@@ -6,6 +6,7 @@ import CheckoutItem from '../../components/checkout-item/checkout-item.component
 
 import {
   CheckoutContainer,
+  CheckoutTitle,
   CheckoutHeader,
   HeaderBlock,
   Total,
@@ -16,6 +17,7 @@ const Checkout = () => {
 
   return (
     <CheckoutContainer>
+      <CheckoutTitle>Order Summary</CheckoutTitle>
       <CheckoutHeader>
         <HeaderBlock>
           <span>Product</span>
@@ -36,7 +38,10 @@ const Checkout = () => {
       {cartItems.map((cartItem) => (
         <CheckoutItem key={cartItem.id} cartItem={cartItem} />
       ))}
-      <Total>Total: ${cartTotal}</Total>
+      <Total>
+        <span className='label'>Total Amount:</span>
+        <span className='value'>${cartTotal}</span>
+      </Total>
     </CheckoutContainer>
   );
 };

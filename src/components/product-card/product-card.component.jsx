@@ -19,7 +19,9 @@ const ProductCard = ({ product }) => {
 
   return (
     <ProductCartContainer>
-      <img src={imageUrl} alt={`${name}`} />
+      <div className='image-wrapper'>
+        <img src={imageUrl} alt={`${name}`} loading='lazy' />
+      </div>
       <Footer>
         <Name>{name}</Name>
         <Price>{price}</Price>
@@ -28,7 +30,7 @@ const ProductCard = ({ product }) => {
         buttonType={BUTTON_TYPE_CLASSES.inverted}
         onClick={addProductToCart}
       >
-        Add to card
+        Add to cart
       </Button>
     </ProductCartContainer>
   );

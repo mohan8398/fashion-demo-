@@ -1,10 +1,16 @@
-import { useState, useEffect, Fragment, useContext } from 'react';
-import { useParams } from 'react-router-dom';
+import { useState, useEffect, useContext } from 'react';
+import { useParams, Link } from 'react-router-dom';
 
 import ProductCard from '../../components/product-card/product-card.component';
 import { CategoriesContext } from '../../contexts/categories.context';
 
-import { CategoryContainer, Title } from './category.styles';
+import {
+  CategoryPageWrapper,
+  CategoryHeader,
+  Title,
+  Subtitle,
+  CategoryContainer,
+} from './category.styles';
 
 const Category = () => {
   const { category } = useParams();
@@ -16,15 +22,20 @@ const Category = () => {
   }, [category, categoriesMap]);
 
   return (
-    <Fragment>
-      <Title>{category?.toUpperCase()}</Title>
+    <CategoryPageWrapper>
+      <CategoryHeader>
+        <Title>{category}</Title>
+        <Subtitle>
+          Browse our selection of premium {category}. Designed with precision and contemporary flair.
+        </Subtitle>
+      </CategoryHeader>
       <CategoryContainer>
         {products &&
           products.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
       </CategoryContainer>
-    </Fragment>
+    </CategoryPageWrapper>
   );
 };
 

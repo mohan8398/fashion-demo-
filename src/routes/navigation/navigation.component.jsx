@@ -14,6 +14,8 @@ import {
   NavLinks,
   NavLink,
   LogoContainer,
+  BrandTitle,
+  ContentContainer,
 } from './navigation.styles';
 
 const Navigation = () => {
@@ -25,22 +27,27 @@ const Navigation = () => {
       <NavigationContainer>
         <LogoContainer to='/'>
           <CrwnLogo className='logo' />
+          <BrandTitle>
+            CRWN <span>STUDIO</span>
+          </BrandTitle>
         </LogoContainer>
         <NavLinks>
-          <NavLink to='/shop'>SHOP</NavLink>
+          <NavLink to='/shop'>COLLECTION</NavLink>
 
           {currentUser ? (
             <NavLink as='span' onClick={signOutUser}>
               SIGN OUT
             </NavLink>
           ) : (
-            <NavLink to='/auth'>SIGN IN</NavLink>
+            <NavLink to='/auth'>ACCOUNT</NavLink>
           )}
           <CartIcon />
         </NavLinks>
         {isCartOpen && <CartDropdown />}
       </NavigationContainer>
-      <Outlet />
+      <ContentContainer>
+        <Outlet />
+      </ContentContainer>
     </Fragment>
   );
 };

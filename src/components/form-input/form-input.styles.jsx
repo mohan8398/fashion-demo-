@@ -1,41 +1,43 @@
 import styled, { css } from 'styled-components';
 
-const subColor = 'grey';
-const mainColor = 'black';
+const subColor = '#94a3b8';
+const mainColor = '#0f172a';
 
 const shrinkLabelStyles = css`
-  top: -14px;
+  top: -12px;
   font-size: 12px;
+  font-weight: 600;
   color: ${mainColor};
 `;
 
 export const FormInputLabel = styled.label`
   color: ${subColor};
-  font-size: 16px;
-  font-weight: normal;
+  font-size: 15px;
+  font-weight: 400;
   position: absolute;
   pointer-events: none;
-  left: 5px;
-  top: 10px;
-  transition: 300ms ease all;
+  left: 0;
+  top: 14px;
+  transition: 200ms cubic-bezier(0.16, 1, 0.3, 1) all;
   ${({ shrink }) => shrink && shrinkLabelStyles};
 `;
 
 export const Input = styled.input`
-  background: none;
-  background-color: white;
-  color: ${subColor};
-  font-size: 18px;
-  padding: 10px 10px 10px 5px;
+  background: transparent;
+  color: #0f172a;
+  font-size: 16px;
+  padding: 12px 0 8px 0;
   display: block;
   width: 100%;
   border: none;
   border-radius: 0;
-  border-bottom: 1px solid ${subColor};
-  margin: 25px 0;
+  border-bottom: 1.5px solid #e2e8f0;
+  font-family: inherit;
+  transition: border-color 0.25s ease;
 
   &:focus {
     outline: none;
+    border-bottom: 2px solid #0f172a;
   }
 
   &:focus ~ ${FormInputLabel} {
@@ -45,9 +47,9 @@ export const Input = styled.input`
 
 export const Group = styled.div`
   position: relative;
-  margin: 45px 0;
+  margin: 36px 0;
 
   input[type='password'] {
-    letter-spacing: 0.3em;
+    letter-spacing: 0.2em;
   }
 `;
