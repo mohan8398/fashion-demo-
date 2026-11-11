@@ -1,51 +1,68 @@
 import styled from 'styled-components';
 
 export const CategoryPageWrapper = styled.div`
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 60px;
+  background: var(--clr-cream);
+  min-height: 100vh;
+  padding-bottom: 80px;
 `;
 
-export const CategoryHeader = styled.div`
+export const CategoryBanner = styled.div`
+  width: 100%;
+  background: var(--clr-maroon);
+  padding: 56px 48px 48px;
   text-align: center;
-  padding: 20px 0 40px;
-  max-width: 600px;
-  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 50%, rgba(197, 146, 42, 0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  @media (max-width: 640px) {
+    padding: 40px 20px 36px;
+  }
 `;
 
-export const Title = styled.h1`
+export const CategoryTitle = styled.h1`
   font-family: var(--font-serif);
-  font-size: clamp(32px, 4vw, 46px);
+  font-size: clamp(32px, 5vw, 54px);
   font-weight: 700;
-  margin: 0 0 10px;
+  color: var(--clr-gold-pale);
   text-transform: capitalize;
-  color: #0f172a;
   letter-spacing: -0.5px;
+  margin-bottom: 10px;
 `;
 
-export const Subtitle = styled.p`
-  color: #64748b;
-  font-size: 15px;
-  margin: 0;
+export const CategorySubtitle = styled.p`
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(245, 230, 192, 0.65);
+  letter-spacing: 1px;
+  max-width: 500px;
+  margin: 0 auto;
 `;
 
 export const CategoryContainer = styled.div`
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  column-gap: 24px;
-  row-gap: 36px;
+  gap: 28px;
+  max-width: 1300px;
+  margin: 48px auto 0;
+  padding: 0 48px;
 
   @media (max-width: 1100px) {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  @media (max-width: 768px) {
     grid-template-columns: repeat(2, 1fr);
-    column-gap: 16px;
-    row-gap: 24px;
   }
 
-  @media (max-width: 480px) {
+  @media (max-width: 640px) {
     grid-template-columns: 1fr;
+    padding: 0 20px;
+    gap: 20px;
+    margin-top: 32px;
   }
 `;

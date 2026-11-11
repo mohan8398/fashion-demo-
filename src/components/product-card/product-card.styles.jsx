@@ -1,24 +1,33 @@
 import styled from 'styled-components';
 
 export const ProductCartContainer = styled.div`
-  width: 100%;
+  position: relative;
   display: flex;
   flex-direction: column;
-  height: 420px;
-  position: relative;
-  background: #ffffff;
-  border-radius: 18px;
+  background: #fff;
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
-  border: 1px solid rgba(226, 232, 240, 0.7);
+  border: 1px solid var(--clr-border-light);
+  box-shadow: var(--shadow-xs);
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    border: 1.5px solid transparent;
+    transition: border-color 0.3s;
+    z-index: 1;
+    pointer-events: none;
+  }
+
   .image-wrapper {
-    width: 100%;
-    height: 76%;
     position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
     overflow: hidden;
-    background: #f1f5f9;
+    background: var(--clr-ivory-dark);
 
     img {
       width: 100%;
@@ -26,28 +35,36 @@ export const ProductCartContainer = styled.div`
       object-fit: cover;
       transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
+
+    .hover-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(107, 27, 27, 0.08);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
   }
 
   button {
     position: absolute;
-    bottom: 110px;
+    bottom: 100px;
     left: 50%;
-    transform: translate(-50%, 15px);
-    width: 82%;
+    transform: translate(-50%, 12px);
+    width: 80%;
     opacity: 0;
     pointer-events: none;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     z-index: 5;
+    transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   &:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 16px 32px rgba(15, 23, 42, 0.1);
-    border-color: rgba(203, 213, 225, 0.8);
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
 
-    .image-wrapper img {
-      transform: scale(1.06);
-    }
+    &::before { border-color: var(--clr-gold); }
+
+    .image-wrapper img { transform: scale(1.06); }
+    .image-wrapper .hover-overlay { opacity: 1; }
 
     button {
       opacity: 1;
@@ -58,37 +75,32 @@ export const ProductCartContainer = styled.div`
 `;
 
 export const Footer = styled.div`
-  width: 100%;
-  height: 24%;
-  padding: 16px 20px;
+  padding: 16px 18px 18px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  background: #ffffff;
+  gap: 6px;
+  border-top: 1px solid var(--clr-border-light);
 `;
 
 export const Name = styled.span`
-  font-size: 15px;
+  font-family: var(--font-serif);
+  font-size: 16px;
   font-weight: 600;
-  color: #1e293b;
-  margin-bottom: 6px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  letter-spacing: -0.2px;
+  color: var(--clr-text);
+  letter-spacing: 0.2px;
+  line-height: 1.3;
 `;
 
 export const Price = styled.span`
-  font-size: 17px;
+  font-family: var(--font-sans);
+  font-size: 14px;
   font-weight: 700;
-  color: #0f172a;
-  letter-spacing: -0.3px;
+  color: var(--clr-maroon);
 
   &::before {
-    content: '$';
-    font-size: 14px;
-    font-weight: 500;
-    margin-right: 2px;
-    color: #64748b;
+    content: '₹';
+    font-size: 12px;
+    margin-right: 1px;
+    color: var(--clr-text-light);
   }
 `;

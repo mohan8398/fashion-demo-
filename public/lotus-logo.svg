@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="480" height="480" role="img" aria-label="Lotus logo">
+<circle cx="60" cy="60" r="58" fill="#FFFFFF"/>
+<circle cx="60" cy="60" r="49.5" fill="none" stroke="#E6E6E6" stroke-width="2"/>
+<circle cx="60" cy="60" r="48" fill="#EE1A7E"/>
+<g fill="#FFFFFF">
+<path d="M21 70C34 66 50 69 58 82C44 88 28 85 21 70Z"/>
+<path d="M99 70C86 66 70 69 62 82C76 88 92 85 99 70Z"/>
+<path d="M42 45C50 50 54 60 54 72C46 68 40 60 38 52C38 48 39 46 42 45Z"/>
+<path d="M78 45C70 50 66 60 66 72C74 68 80 60 82 52C82 48 81 46 78 45Z"/>
+<path d="M60 34C67 43 70 52 66 62C64 67 62 70 60 74C58 70 56 67 54 62C50 52 53 43 60 34Z"/>
+</g>
+<path d="M60 54C63 58 64 62 60 67C56 62 57 58 60 54Z" fill="#EE1A7E"/>
+</svg>

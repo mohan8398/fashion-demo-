@@ -58,8 +58,8 @@ const SignUpForm = () => {
 
   return (
     <SignUpContainer>
-      <h2>Don't have an account?</h2>
-      <span>Sign up with your email and password</span>
+      <h2>New Customer?</h2>
+      <p className='sub'>Create your account & explore our collection</p>
       <form onSubmit={handleSubmit}>
         <FormInput
           label='Display Name'

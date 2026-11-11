@@ -47,8 +47,8 @@ const SignInForm = () => {
 
   return (
     <SignInContainer>
-      <h2>Already have an account?</h2>
-      <span>Sign in with your email and password</span>
+      <h2>Welcome Back</h2>
+      <p className='sub'>Sign in to your Shri Mahalakshmi Silks account</p>
       <form onSubmit={handleSubmit}>
         <FormInput
           label='Email'

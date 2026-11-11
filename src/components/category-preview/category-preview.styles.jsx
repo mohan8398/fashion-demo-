@@ -1,59 +1,73 @@
 import styled from 'styled-components';
+import { Link } from 'react-router-dom';
 
 export const CategoryPreviewContainer = styled.section`
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 50px;
+  padding: 60px 48px;
+  background: ${({ alt }) => (alt ? 'var(--clr-ivory)' : 'var(--clr-cream)')};
+  border-bottom: 1px solid var(--clr-border-light);
+
+  @media (max-width: 768px) {
+    padding: 40px 20px;
+  }
 `;
 
-export const TitleContainer = styled.div`
+export const TitleRow = styled.div`
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  margin-bottom: 24px;
+  max-width: 1300px;
+  margin: 0 auto 32px;
+
+  @media (max-width: 600px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
 `;
 
 export const Title = styled.h2`
   font-family: var(--font-serif);
-  font-size: 28px;
+  font-size: clamp(24px, 3.5vw, 36px);
   font-weight: 700;
-  margin: 0;
+  color: var(--clr-maroon);
   text-transform: capitalize;
-  letter-spacing: -0.5px;
-  color: #0f172a;
+  letter-spacing: -0.3px;
 `;
 
-export const ViewAllLink = styled.span`
-  font-size: 14px;
-  font-weight: 600;
-  color: #475569;
+export const ViewAllLink = styled(Link)`
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--clr-gold);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  cursor: pointer;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: #f1f5f9;
-  transition: all 0.2s ease;
+  gap: 8px;
+  transition: gap 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+
+  &::after { content: '→'; }
 
   &:hover {
-    color: #0f172a;
-    background: #e2e8f0;
-    transform: translateX(2px);
+    color: var(--clr-maroon);
+    gap: 14px;
   }
 `;
 
 export const Preview = styled.div`
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  column-gap: 24px;
-  row-gap: 24px;
+  gap: 24px;
+  max-width: 1300px;
+  margin: 0 auto;
 
-  @media (max-width: 1024px) {
+  @media (max-width: 1100px) {
     grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: 540px) {
     grid-template-columns: 1fr;
   }
 `;

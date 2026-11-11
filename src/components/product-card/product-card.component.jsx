@@ -1,15 +1,8 @@
 import { useContext } from 'react';
 
 import { CartContext } from '../../contexts/cart.context';
-
 import Button, { BUTTON_TYPE_CLASSES } from '../button/button.component';
-
-import {
-  ProductCartContainer,
-  Footer,
-  Name,
-  Price,
-} from './product-card.styles';
+import { ProductCartContainer, Footer, Name, Price } from './product-card.styles';
 
 const ProductCard = ({ product }) => {
   const { name, price, imageUrl } = product;
@@ -20,17 +13,18 @@ const ProductCard = ({ product }) => {
   return (
     <ProductCartContainer>
       <div className='image-wrapper'>
-        <img src={imageUrl} alt={`${name}`} loading='lazy' />
+        <img src={imageUrl} alt={name} loading='lazy' />
+        <div className='hover-overlay' />
       </div>
       <Footer>
         <Name>{name}</Name>
-        <Price>{price}</Price>
+        <Price>{price.toLocaleString('en-IN')}</Price>
       </Footer>
       <Button
         buttonType={BUTTON_TYPE_CLASSES.inverted}
         onClick={addProductToCart}
       >
-        Add to cart
+        Add to Cart
       </Button>
     </ProductCartContainer>
   );

@@ -1,5 +1,3 @@
-import { useNavigate } from 'react-router-dom';
-
 import {
   BackgroundImage,
   Body,
@@ -7,17 +5,14 @@ import {
 } from './directory-item.styles';
 
 const DirectoryItem = ({ category }) => {
-  const { imageUrl, title, route } = category;
-  const navigate = useNavigate();
-
-  const onNavigateHandler = () => navigate(route);
+  const { imageUrl, label, subtitle, route } = category;
 
   return (
-    <DirectoryItemContainer onClick={onNavigateHandler}>
+    <DirectoryItemContainer href={`/${route}`}>
       <BackgroundImage imageUrl={imageUrl} />
       <Body>
-        <h2>{title}</h2>
-        <p>Shop Now</p>
+        <h3>{label}</h3>
+        <p>{subtitle}</p>
       </Body>
     </DirectoryItemContainer>
   );
