@@ -71,8 +71,8 @@ export const HeaderMain = styled.div`
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
-  gap: 12px;
-  overflow: hidden;
+  gap: 16px;
+  position: relative;
 
   @media (max-width: 1024px) {
     padding: 0 16px;
@@ -89,8 +89,9 @@ export const HeaderMain = styled.div`
 export const LeftNav = styled.nav`
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 22px;
   flex: 1 1 0;
+  min-width: 0;
 
   @media (max-width: 900px) {
     display: none;
@@ -132,11 +133,19 @@ export const NavItem = styled(Link)`
 export const CenterBrand = styled(Link)`
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   text-decoration: none;
   min-width: 0;
-  flex: 1 1 auto;
-  overflow: hidden;
+  flex: 0 0 auto;
+
+  /* Perfect optical dead-center in desktop/web view */
+  @media (min-width: 901px) {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+  }
 
   .logo-box {
     width: 44px;
@@ -165,8 +174,7 @@ export const CenterBrand = styled(Link)`
     text-align: left;
     line-height: 1.1;
     min-width: 0;
-    flex: 1 1 auto;
-    overflow: hidden;
+    flex-shrink: 0;
   }
 
   .brand-wordmark {
@@ -177,8 +185,6 @@ export const CenterBrand = styled(Link)`
     text-transform: uppercase;
     color: var(--clr-text-primary);
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   .brand-subtitle {
@@ -189,8 +195,24 @@ export const CenterBrand = styled(Link)`
     text-transform: uppercase;
     color: var(--clr-lotus-pink);
     white-space: nowrap;
+  }
+
+  @media (max-width: 900px) {
+    flex: 1 1 auto;
+    justify-content: flex-start;
     overflow: hidden;
-    text-overflow: ellipsis;
+
+    .brand-text-col {
+      overflow: hidden;
+    }
+    .brand-wordmark {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-subtitle {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
   }
 
   @media (max-width: 600px) {
@@ -229,6 +251,7 @@ export const RightActions = styled.div`
   justify-content: flex-end;
   gap: 8px;
   flex: 1 1 0;
+  min-width: 0;
 
   @media (max-width: 900px) {
     flex: 0 0 auto;
