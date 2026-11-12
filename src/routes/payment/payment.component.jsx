@@ -32,9 +32,13 @@ const Payment = () => {
                 <img src={item.imageUrl} alt={item.name} />
                 <div className='info'>
                   <div className='name'>{item.name}</div>
-                  <div className='qty'>Qty: {item.quantity} &bull; ${item.price} each</div>
+                  <div className='qty'>
+                    Qty: {item.quantity} &bull; {item.pricePlaceholder ? '₹ [PRICE] each' : `₹${item.price.toLocaleString('en-IN')} each`}
+                  </div>
                 </div>
-                <div className='price'>${item.quantity * item.price}</div>
+                <div className='price'>
+                  {item.pricePlaceholder ? '₹ [PRICE]' : `₹${(item.quantity * item.price).toLocaleString('en-IN')}`}
+                </div>
               </div>
             ))}
           </div>
@@ -42,7 +46,7 @@ const Payment = () => {
           <div className='pricing-breakdown'>
             <div className='row'>
               <span>Subtotal</span>
-              <span>${cartTotal}</span>
+              <span>{cartItems.some((item) => item.pricePlaceholder) ? '₹ [PRICE]' : `₹${cartTotal.toLocaleString('en-IN')}`}</span>
             </div>
             <div className='row highlight'>
               <span>Shipping & Handling</span>
@@ -50,11 +54,15 @@ const Payment = () => {
             </div>
             <div className='row'>
               <span>Estimated Tax</span>
-              <span>$0.00</span>
+              <span>
+                {cartItems.some((item) => item.pricePlaceholder) ? '₹ [PRICE]' : 'Included'}
+              </span>
             </div>
             <div className='total-row'>
               <span className='label'>Total Due:</span>
-              <span className='amount'>${cartTotal}</span>
+              <span className='amount'>
+                {cartItems.some((item) => item.pricePlaceholder) ? '₹ [PRICE]' : `₹${cartTotal.toLocaleString('en-IN')}`}
+              </span>
             </div>
           </div>
         </SummaryPanel>

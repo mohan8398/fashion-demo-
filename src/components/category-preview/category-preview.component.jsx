@@ -12,7 +12,7 @@ const CategoryPreview = ({ title, products, altBg }) => {
     <CategoryPreviewContainer alt={altBg}>
       <TitleRow>
         <Title>{title}</Title>
-        <ViewAllLink to={title}>View Full Collection</ViewAllLink>
+        <ViewAllLink to="/sarees">View all sarees</ViewAllLink>
       </TitleRow>
       <Preview>
         {products

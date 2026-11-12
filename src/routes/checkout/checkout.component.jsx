@@ -59,7 +59,9 @@ const Checkout = () => {
 
           <Total>
             <span className='label'>Total Amount:</span>
-            <span className='value'>${cartTotal}</span>
+            <span className='value'>
+              {cartItems.some((item) => item.pricePlaceholder) ? '₹ [PRICE]' : `₹${cartTotal.toLocaleString('en-IN')}`}
+            </span>
           </Total>
 
           <CheckoutActions>

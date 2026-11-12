@@ -1,6 +1,7 @@
 import React, { useState, useContext } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { CartContext } from '../../contexts/cart.context';
+import { WishlistContext } from '../../contexts/wishlist.context';
 const brandLogo = '/lotus-logo.svg';
 
 import {
@@ -38,7 +39,7 @@ import {
 
 const FEATURED_SAREES = [
   {
-    id: 101,
+    id: 'saree-1',
     name: 'Maharani Pink Kashi Brocade',
     weave: 'Banarasi Katan Silk',
     price: '₹ 48,500',
@@ -48,7 +49,7 @@ const FEATURED_SAREES = [
     imageUrl: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=900&q=85',
   },
   {
-    id: 102,
+    id: 'saree-2',
     name: 'Lotus Bloom Korvai Temple',
     weave: 'Kanjeevaram Silk',
     price: '₹ 56,000',
@@ -58,7 +59,7 @@ const FEATURED_SAREES = [
     imageUrl: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=900&q=85',
   },
   {
-    id: 103,
+    id: 'saree-3',
     name: 'Royal Magenta Crepe Heritage',
     weave: 'Mysore Pure Silk',
     price: '₹ 24,000',
@@ -68,7 +69,7 @@ const FEATURED_SAREES = [
     imageUrl: 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=900&q=85',
   },
   {
-    id: 104,
+    id: 'saree-4',
     name: 'Auspicious Vivaha Red & Gold',
     weave: 'Bridal Katan Brocade',
     price: '₹ 92,000',
@@ -81,14 +82,10 @@ const FEATURED_SAREES = [
 
 const Directory = () => {
   const { addItemToCart, cartCount, setIsCartOpen } = useContext(CartContext);
-  const [wishlist, setWishlist] = useState({});
+  const { toggleWishlistItem, isWishlisted } = useContext(WishlistContext);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
   const navigate = useNavigate();
-
-  const toggleWishlist = (id) => {
-    setWishlist((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
 
   const handleAddProduct = (prod) => {
     addItemToCart({
@@ -137,7 +134,7 @@ const Directory = () => {
             </p>
 
             <div className="cta-group">
-              <LotusButton onClick={() => navigate('/shop')}>
+              <LotusButton onClick={() => navigate('/sarees')}>
                 Explore Collections &rarr;
               </LotusButton>
               <OutlineLotusButton onClick={() => navigate('/auth')}>
@@ -240,7 +237,7 @@ const Directory = () => {
 
         <WeaveGrid>
           {/* 1. Kanjeevaram */}
-          <WeaveTile onClick={() => navigate('/shop/kanjivaram')}>
+          <WeaveTile onClick={() => navigate('/sarees?weave=Kanjeevaram')}>
             <img
               src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=900&q=85"
               alt="Kanjeevaram Silks"
@@ -255,7 +252,7 @@ const Directory = () => {
           </WeaveTile>
 
           {/* 2. Banarasi */}
-          <WeaveTile onClick={() => navigate('/shop/banarasi')}>
+          <WeaveTile onClick={() => navigate('/sarees?weave=Banarasi')}>
             <img
               src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=900&q=85"
               alt="Banarasi Brocades"
@@ -270,7 +267,7 @@ const Directory = () => {
           </WeaveTile>
 
           {/* 3. Mysore Silk */}
-          <WeaveTile onClick={() => navigate('/shop/mysore silk')}>
+          <WeaveTile onClick={() => navigate('/sarees?weave=Mysore')}>
             <img
               src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=900&q=85"
               alt="Mysore Pure Silks"
@@ -285,7 +282,7 @@ const Directory = () => {
           </WeaveTile>
 
           {/* 4. Bridal Collection */}
-          <WeaveTile onClick={() => navigate('/shop/bridal')}>
+          <WeaveTile onClick={() => navigate('/sarees?occasion=Wedding')}>
             <img
               src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=900&q=85"
               alt="Bridal Saree Collection"
@@ -317,15 +314,16 @@ const Directory = () => {
 
         <ProductsRow>
           {FEATURED_SAREES.map((product) => {
-            const isWish = !!wishlist[product.id];
+            const isWish = isWishlisted(product.id);
             return (
               <ProductCardBox key={product.id} isWishlisted={isWish}>
                 <div className="image-wrapper">
                   <span className="limited-tag">{product.limitedCount}</span>
                   <button
                     className="wishlist-btn"
-                    onClick={() => toggleWishlist(product.id)}
+                    onClick={() => toggleWishlistItem(product.id)}
                     aria-label="Toggle Wishlist"
+                    aria-pressed={isWish}
                   >
                     <svg viewBox="0 0 24 24">
                       <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
@@ -336,7 +334,7 @@ const Directory = () => {
 
                 <div className="card-info">
                   <span className="weave-badge">{product.weave}</span>
-                  <h4 className="name">{product.name}</h4>
+                  <h4 className="name"><Link to={`/sarees/${product.id}`}>{product.name}</Link></h4>
                   <p className="fabric-note">{product.fabricNote}</p>
                   <span className="price">{product.price}</span>
                 </div>
@@ -428,7 +426,7 @@ const Directory = () => {
             </p>
 
             <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
-              <LotusButton onClick={() => navigate('/shop/bridal')}>
+              <LotusButton onClick={() => navigate('/sarees?occasion=Wedding')}>
                 Shop Bridal Sarees
               </LotusButton>
               <OutlineLotusButton onClick={() => navigate('/auth')}>

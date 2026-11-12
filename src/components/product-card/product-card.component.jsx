@@ -1,4 +1,5 @@
 import { useContext } from 'react';
+import { Link } from 'react-router-dom';
 
 import { CartContext } from '../../contexts/cart.context';
 import Button, { BUTTON_TYPE_CLASSES } from '../button/button.component';
@@ -17,7 +18,7 @@ const ProductCard = ({ product }) => {
         <div className='hover-overlay' />
       </div>
       <Footer>
-        <Name>{name}</Name>
+        <Name><Link to={`/sarees/saree-${((Number(product.id) - 1) % 9) + 1}`}>{name}</Link></Name>
         <Price>{price.toLocaleString('en-IN')}</Price>
       </Footer>
       <Button

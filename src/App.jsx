@@ -6,12 +6,15 @@ import Authentication from './routes/authentication/authentication.component';
 import Shop from './routes/shop/shop.component';
 import Checkout from './routes/checkout/checkout.component';
 import Payment from './routes/payment/payment.component';
+import { SareeListing, SareeProduct } from './routes/commerce/commerce.component';
 
 const App = () => {
   return (
     <Routes>
       <Route path='/' element={<Navigation />}>
         <Route index element={<Home />} />
+        <Route path='sarees' element={<SareeListing />} />
+        <Route path='sarees/:productId' element={<SareeProduct />} />
         <Route path='shop/*' element={<Shop />} />
         <Route path='auth' element={<Authentication />} />
         <Route path='checkout' element={<Checkout />} />

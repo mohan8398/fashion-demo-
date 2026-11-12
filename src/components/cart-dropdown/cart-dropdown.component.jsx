@@ -62,7 +62,9 @@ const CartDropdown = () => {
             </div>
             <div className="total-row">
               <span className="label">Estimated Total:</span>
-              <span className="amount">₹{cartTotal.toLocaleString('en-IN')}</span>
+              <span className="amount">
+                {cartItems.some((item) => item.pricePlaceholder) ? '₹ [PRICE]' : `₹${cartTotal.toLocaleString('en-IN')}`}
+              </span>
             </div>
             <button className="checkout-btn" onClick={handleCheckout}>
               Proceed to Checkout &rarr;

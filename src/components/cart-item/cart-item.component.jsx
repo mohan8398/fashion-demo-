@@ -3,7 +3,7 @@ import { CartContext } from '../../contexts/cart.context';
 import { CartItemContainer, ItemDetails } from './cart-item.styles';
 
 const CartItem = ({ cartItem }) => {
-  const { name, imageUrl, price, quantity } = cartItem;
+  const { name, imageUrl, price, quantity, pricePlaceholder } = cartItem;
   const { addItemToCart, removeItemToCart } = useContext(CartContext);
 
   return (
@@ -11,7 +11,7 @@ const CartItem = ({ cartItem }) => {
       <img src={imageUrl} alt={name} />
       <ItemDetails>
         <span className="name">{name}</span>
-        <span className="price">₹{(price * quantity).toLocaleString('en-IN')}</span>
+        <span className="price">{pricePlaceholder ? '₹ [PRICE]' : `₹${(price * quantity).toLocaleString('en-IN')}`}</span>
         <div className="qty-row">
           <button
             className="stepper-btn"
